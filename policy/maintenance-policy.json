@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "mode": "fail_closed",
+  "default_branch": "main",
+  "working_branch_prefix": "auto/",
+  "protected_patterns": [
+    ".env",
+    ".env.*",
+    "**/.env",
+    "**/.env.*",
+    "**/secrets/**",
+    "**/*secret*",
+    "**/*credential*",
+    "**/*keystore*",
+    "**/*signing*",
+    "**/CyberLab/config/**",
+    "**/security/**",
+    "**/auth/**",
+    "**/permissions/**",
+    ".github/workflows/**"
+  ],
+  "critical_patterns": [
+    "**/core/**",
+    "**/orchestrator/**",
+    "**/orchestrator.py",
+    "**/AndroidManifest.xml",
+    "**/*.gradle",
+    "**/*.gradle.kts",
+    "**/build.gradle",
+    "**/build.gradle.kts"
+  ],
+  "rules": {
+    "never_push_directly_to_main": true,
+    "never_merge_automatically": true,
+    "require_tests_before_pull_request": true,
+    "protected_changes_require_explicit_owner_authorization": true,
+    "backup_before_local_apply": true,
+    "audit_every_change": true,
+    "rollback_on_failed_health_check": true,
+    "apk_release_requires_signing_and_owner_approval": true
+  }
+}
